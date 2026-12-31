@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kgrizz-git: desktop apps and developer tools</title>
+  <meta name="description" content="Desktop apps and developer tools by kgrizz-git, including DICOM Viewer V3, GUISkinDose and SpotiBye.">
+  <meta property="og:title" content="kgrizz-git">
+  <meta property="og:description" content="Desktop apps and developer tools.">
+  <meta property="og:image" content="https://kgrizz-git.github.io/img/dicom-mpr.webp">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://kgrizz-git.github.io/">
+  <link rel="icon" href="img/icon-audiovisualizer.svg">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="name" href="/">kgrizz-git</a>
+    <nav aria-label="Profiles">
+      <a href="https://github.com/kgrizz-git">GitHub</a>
+      <a href="https://github.com/sponsors/kgrizz-git">Sponsor</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <h1>Apps for CT&nbsp;scans, playlists and locked&nbsp;drives.</h1>
+      <p>I build desktop apps and developer tools. The code for all of them is on GitHub.</p>
+      <nav class="dock" aria-label="Jump to an app">
+        <a href="#dicom"><img src="img/icon-dicom.webp" alt="" width="96" height="96"><span>DICOM Viewer</span></a>
+        <a href="#skindose"><img src="img/icon-skindose.svg" alt="" width="96" height="96"><span>GUISkinDose</span></a>
+        <a href="#spotibye"><img src="img/icon-spotibye.webp" alt="" width="96" height="96"><span>SpotiBye</span></a>
+        <a href="#audiovisualizer"><img src="img/icon-audiovisualizer.svg" alt="" width="96" height="96"><span>AudioVisualizer</span></a>
+        <a href="#agents"><img src="img/icon-agents.svg" alt="" width="96" height="96"><span>Agents Config</span></a>
+        <a href="#scriptorium"><img src="img/icon-scriptorium.svg" alt="" width="96" height="96"><span>Scriptorium</span></a>
+        <a href="#dislocker"><img src="img/icon-dislocker.webp" alt="" width="96" height="96"><span>dislocker-ui</span></a>
+        <a href="#timerwarning"><img src="img/icon-timerwarning.svg" alt="" width="96" height="96"><span>TimerWarning</span></a>
+      </nav>
+    </section>
+
+    <section class="lead dicom wrap" id="dicom">
+      <div>
+        <div class="copy">
+          <h2>DICOM Viewer&nbsp;V3</h2>
+          <div>
+            <p>Open medical imaging studies on your own machine. Compare views side by side, reslice them in any plane, render volumes in 3D, and run automated QC analysis on CT, MRI and nuclear medicine phantoms.</p>
+            <p class="meta">Windows, macOS, Linux. For research and education only, not for diagnostic use.</p>
+            <a class="go" href="https://github.com/kgrizz-git/DICOMViewerV3">DICOM Viewer on GitHub</a>
+          </div>
+        </div>
+        <div class="shots pair">
+          <a class="shot" href="img/dicom-mpr.webp"><img src="img/dicom-mpr.webp" alt="A CT phantom in three linked views with measured regions" width="1280" height="704"></a>
+          <a class="shot" href="img/dicom-3d.webp"><img src="img/dicom-3d.webp" alt="The same CT phantom rendered as a 3D volume" width="1141" height="1086" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="cards wrap">
+      <article class="card skindose" id="skindose">
+        <a class="shot" href="img/skindose-map.webp" aria-label="Open the full GUISkinDose image"><img src="img/card-skindose.webp" alt="A blue 3D torso with the areas of highest skin dose in yellow and red" width="610" height="381" loading="lazy"></a>
+        <div class="text">
+          <h2>GUISkinDose</h2>
+          <p>Estimates how much radiation a patient's skin received during a fluoroscopy procedure and maps it onto a 3D body.</p>
+          <p class="meta">For research and quality assurance only, not FDA cleared. A fork of <a href="https://github.com/rvbCMTS/PySkinDose">PySkinDose</a> by Max Hellström.</p>
+          <a class="go" href="https://github.com/kgrizz-git/GUISkinDose">GUISkinDose on GitHub</a>
+        </div>
+      </article>
+      <article class="card spotibye" id="spotibye">
+        <a class="shot" href="img/spotibye-playlists.webp" aria-label="Open the full SpotiBye image"><img src="img/card-spotibye.webp" alt="A grid of playlists in SpotiBye, two of them selected for export" width="693" height="433" loading="lazy"></a>
+        <div class="text">
+          <h2>SpotiBye</h2>
+          <p>Exports your Spotify playlists to CSV, Excel or JSON, with optional tempo, key and mood data for the tracks.</p>
+          <p class="meta">Windows, macOS, Linux</p>
+          <a class="go" href="https://github.com/kgrizz-git/SpotiBye">SpotiBye on GitHub</a>
+        </div>
+      </article>
+      <article class="card art" id="audiovisualizer">
+        <a class="shot" href="img/art-joplin-fan.webp" aria-label="Open the full AudioVisualizer image"><img src="img/card-art.webp" alt="Rainbow-coloured spokes radiating from a centre, drawn from Maple Leaf Rag" width="670" height="419" loading="lazy"></a>
+        <div class="text">
+          <h2>AudioVisualizer</h2>
+          <p>Turns MIDI files into geometric artwork and animation. This one is Joplin's Maple Leaf Rag.</p>
+          <p class="meta">TypeScript and Three.js</p>
+          <a class="go" href="https://github.com/kgrizz-git/audiovisualizer">AudioVisualizer on GitHub</a>
+        </div>
+      </article>
+      <article class="card agents" id="agents">
+        <a class="shot" href="img/agents-permissions.webp" aria-label="Open the full AgentsConfigHelper image"><img src="img/card-agents.webp" alt="Claude Code settings and permissions open in AgentsConfigHelper" width="1000" height="625" loading="lazy"></a>
+        <div class="text">
+          <h2>AgentsConfigHelper</h2>
+          <p>Puts the settings, rules and permissions of your AI coding agents in one window, and lets you review each change before it is saved.</p>
+          <p class="meta">Windows, macOS, Linux. Still in development.</p>
+          <a class="go" href="https://github.com/kgrizz-git/AgentsConfigHelper">AgentsConfigHelper on GitHub</a>
+        </div>
+      </article>
+    </div>
+
+    <section class="with" id="scriptorium" aria-labelledby="with-title">
+      <div class="wrap">
+        <h2 id="with-title">Built with <a href="https://github.com/kgforais1">kgforais1</a></h2>
+        <div class="feature">
+          <img src="img/scriptorium-turn.webp" alt="Scriptorium showing an old illustrated book, with one page curling as it turns" width="1280" height="820" loading="lazy">
+          <div class="copy-one">
+            <h3>Scriptorium</h3>
+            <p>Turns a folder of scanned pages into a book you can page through. It is made for libraries, archives and anyone who likes old books.</p>
+            <a class="go" href="https://github.com/kgforais1/scriptorium">Scriptorium on GitHub</a>
+          </div>
+        </div>
+        <ul class="rows">
+          <li>
+            <img src="img/icon-zipseal.svg" alt="" width="96" height="96" loading="lazy">
+            <h3><a href="https://github.com/kgforais1/zipseal">zipseal</a></h3>
+            <p>Put files into AES-256 encrypted zips. It can split them to fit an email limit, and each part opens on its own.</p>
+          </li>
+          <li>
+            <span class="prompt mcp" aria-hidden="true">MCP</span>
+            <h3><a href="https://github.com/kgforais1/k-dense-byok-mcp">k-dense-byok-mcp</a></h3>
+            <p>A fork of <a href="https://github.com/K-Dense-AI/k-dense-byok">K-Dense BYOK</a>, an AI research assistant for scientists. The fork lets other AI tools drive it over MCP.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="small wrap" aria-labelledby="small-title">
+      <h2 id="small-title">Smaller tools</h2>
+      <ul class="rows">
+        <li id="dislocker">
+          <img src="img/icon-dislocker.webp" alt="" width="96" height="96" loading="lazy">
+          <h3><a href="https://github.com/kgrizz-git/dislocker-ui">dislocker-ui</a></h3>
+          <p>Open BitLocker drives on a Mac. A small window around the dislocker command-line tool.</p>
+        </li>
+        <li id="timerwarning">
+          <img src="img/icon-timerwarning.svg" alt="" width="96" height="96" loading="lazy">
+          <h3><a href="https://github.com/kgrizz-git/TimerWarning">TimerWarning</a></h3>
+          <p>Get a popup when you are still at the computer during hours you marked as off limits. For SteamOS, Linux and macOS.</p>
+        </li>
+        <li>
+          <span class="prompt" aria-hidden="true">$_</span>
+          <h3><a href="https://github.com/kgrizz-git/github-usage">github-usage</a></h3>
+          <p>See what is using your GitHub Actions minutes and storage, with a month-end forecast in the terminal or by email.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>If one of these is useful to you, you can help me keep working on it.</p>
+    <a class="go" href="https://github.com/sponsors/kgrizz-git">Sponsor on GitHub</a>
+  </footer>
+</body>
+</html>
