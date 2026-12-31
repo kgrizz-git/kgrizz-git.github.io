@@ -53,7 +53,7 @@ h1 {
 /* Featured projects: one lead, then cards two to a row */
 .lead, .card, .feature { border-radius: 1.25rem; overflow: hidden; color: #fff; scroll-margin-top: 1.5rem; }
 .lead { padding: clamp(1.25rem, 3vw, 2.5rem); }
-.dicom { background: #1f3d9c; }
+.dicom { background: #162a6b; }
 .skindose { background: #0e4d40; }
 .spotibye { background: #7d1526; }
 .art { background: #43256f; }
