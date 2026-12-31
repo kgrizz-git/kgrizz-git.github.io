@@ -51,6 +51,7 @@ h1 {
 .dock a:hover img { transform: translateY(-.4rem); }
 
 /* Featured projects: one lead, then cards two to a row */
+.section-title { margin-bottom: 1.5rem; padding-top: clamp(1.75rem, 3.5vw, 2.5rem); border-top: 1px solid var(--line); font-size: clamp(1.625rem, 2.8vw, 2.125rem); line-height: 1.1; letter-spacing: -.025em; }
 .lead, .card, .feature { border-radius: 1.25rem; overflow: hidden; color: #fff; scroll-margin-top: 1.5rem; }
 .lead { padding: clamp(1.25rem, 3vw, 2.5rem); }
 .dicom { background: #162a6b; }
@@ -63,7 +64,7 @@ h1 {
 .card { display: flex; flex-direction: column; }
 .card .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .card .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 1.5rem clamp(1.25rem, 2.2vw, 1.75rem) 1.75rem; }
-.card h2 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.card h3 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .card p { margin-top: .75rem; text-wrap: pretty; }
 .card .meta { font-size: .875rem; margin-bottom: 1.25rem; }
 .card .go { margin-top: auto; }
@@ -71,7 +72,7 @@ h1 {
 .card .shot:focus-visible { outline-offset: -5px; }
 
 .copy { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem 4rem; align-items: start; }
-.copy h2 { font-size: clamp(1.875rem, 4vw, 3.125rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.copy h3 { font-size: clamp(1.875rem, 4vw, 3.125rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .copy p { max-width: 34rem; text-wrap: pretty; }
 .copy .meta { margin-top: .75rem; font-size: .875rem; }
 
@@ -95,16 +96,14 @@ h1 {
 .pair { display: grid; grid-template-columns: 1.818fr 1.051fr; gap: 1.5rem; }
 
 /* Shared projects */
-.with { padding-top: clamp(2.5rem, 5vw, 4rem); }
-.with h2 { font-size: clamp(1.625rem, 2.8vw, 2.125rem); line-height: 1.1; letter-spacing: -.025em; }
+.with { padding-top: clamp(2.25rem, 4.5vw, 3.5rem); }
 .feature { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem 4rem; align-items: center; margin-block: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.75rem, 3vw, 2.5rem); }
 .feature { background: #4a2c1c; padding-right: clamp(1.25rem, 3vw, 2.5rem); }
 .copy-one h3 { font-size: clamp(1.875rem, 3.4vw, 2.625rem); line-height: 1; letter-spacing: -.03em; }
 .copy-one p { margin-top: 1.25rem; text-wrap: pretty; }
 
 /* Lists of tools */
-.small { padding-block: clamp(2.5rem, 5vw, 4rem); }
-.small h2 { font-size: clamp(1.625rem, 2.8vw, 2.125rem); line-height: 1.1; letter-spacing: -.025em; }
+.small { padding-block: clamp(1.75rem, 3.5vw, 2.5rem) clamp(2.25rem, 4.5vw, 3.5rem); }
 .rows { display: grid; margin-top: 1.5rem; padding: 0; list-style: none; }
 .rows li {
   display: grid;
