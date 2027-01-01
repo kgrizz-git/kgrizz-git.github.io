@@ -37,7 +37,7 @@ h1, h2, h3, p, ul, figure { margin: 0; }
 .hero { padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(1.5rem, 2.8vw, 2.25rem); }
 h1 {
   max-width: 21em;
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-size: clamp(1.66rem, 4.6vw - .34rem, 3.26rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -.035em;
@@ -51,14 +51,14 @@ h1 {
 .dock a:hover img { transform: translateY(-.4rem); }
 
 /* Featured projects: one lead, then cards two to a row */
-.section-title { margin-bottom: 1.1rem; padding-top: clamp(1.4rem, 2.5vw, 1.75rem); border-top: 1px solid var(--line); font-size: clamp(1.625rem, 2.8vw, 2.125rem); line-height: 1.1; letter-spacing: -.025em; }
+.section-title { margin-bottom: 1.1rem; padding-top: clamp(1.4rem, 2.5vw, 1.75rem); border-top: 1px solid var(--line); font-size: clamp(1.46rem, 2.8vw - .17rem, 1.96rem); line-height: 1.1; letter-spacing: -.025em; }
 .lead, .card, .feature { border-radius: 1.25rem; overflow: hidden; color: #fff; scroll-margin-top: 1.5rem; }
 .lead { padding: clamp(1.25rem, 2.2vw, 1.75rem); }
 /* On wide screens the lead's text sits beside its screenshots. */
 @media (min-width: 64.01rem) {
   .lead > div { display: grid; grid-template-columns: 1fr 2.1fr; gap: 2rem; align-items: center; }
   .lead .copy { grid-template-columns: 1fr; gap: .9rem; }
-  .lead .copy h3 { font-size: 2.25rem; }
+  .lead .copy h3 { font-size: 2.08rem; }
   .lead .shots { margin: 0; }
   .lead .pair { gap: 1rem; }
 }
@@ -72,7 +72,7 @@ h1 {
 .card { display: flex; flex-direction: column; }
 .card .shot img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 .card .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 1.15rem clamp(1.25rem, 2vw, 1.5rem) 1.35rem; }
-.card h3 { font-size: clamp(1.625rem, 2.6vw, 2.125rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.card h3 { font-size: clamp(1.46rem, 2.6vw - .17rem, 1.96rem); font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
 .card p { margin-top: .5rem; text-wrap: pretty; }
 .card .meta { font-size: .875rem; margin-bottom: 1rem; }
 .card .go { margin-top: auto; }
@@ -81,7 +81,7 @@ h1 {
 .card .shot:focus-visible { outline-offset: -5px; }
 
 .copy { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.5rem 4rem; align-items: start; }
-.copy h3 { font-size: clamp(1.875rem, 4vw, 3.125rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.copy h3 { font-size: clamp(1.71rem, 4vw - .17rem, 2.96rem); font-weight: 700; line-height: 1; letter-spacing: -.03em; overflow-wrap: anywhere; }
 .copy p { max-width: 34rem; text-wrap: pretty; }
 .copy .meta { margin-top: .75rem; font-size: .875rem; }
 
@@ -109,7 +109,7 @@ h1 {
 .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; align-items: center; margin-block: 1.1rem; }
 .feature > img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
 .feature { background: #4a2c1c; padding-right: clamp(1.25rem, 3vw, 2.5rem); }
-.copy-one h3 { font-size: clamp(1.875rem, 3.4vw, 2.625rem); line-height: 1; letter-spacing: -.03em; }
+.copy-one h3 { font-size: clamp(1.71rem, 3.4vw - .17rem, 2.46rem); line-height: 1; letter-spacing: -.03em; }
 .copy-one p { margin-top: 1.25rem; text-wrap: pretty; }
 
 /* Lists of tools */
