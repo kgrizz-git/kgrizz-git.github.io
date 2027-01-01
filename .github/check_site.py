@@ -12,12 +12,18 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 SITE = "https://kgrizz-git.github.io/"
 REPO = re.compile(r"https://github\.com/(?!sponsors/)([^/#?]+/[^/#?]+)/?")
+
+
+def is_paypal(url):
+    host = urlparse(url).hostname
+    return host in ("paypal.com", "www.paypal.com")
 
 
 class Page(HTMLParser):
@@ -45,8 +51,10 @@ def fetch(url, headers=None, method="GET"):
                 return response.status, body
         except urllib.error.HTTPError as error:
             result = error.code, b""
-            # PayPal and similar sites sometimes answer 403 to datacenter IPs before allowing a retry.
-            if error.code not in (403, 429) and error.code < 500:
+            retryable = {429}
+            if is_paypal(url):
+                retryable.add(403)
+            if error.code not in retryable and error.code < 500:
                 break
         except OSError as error:
             result = str(error), b""
@@ -74,8 +82,7 @@ def check(link, ids):
     status, _ = fetch(link)
     if status == 200:
         return None
-    # PayPal donate URLs often allow HEAD when they block automated GET with 403.
-    if status == 403:
+    if status == 403 and is_paypal(link):
         head_status, _ = fetch(link, method="HEAD")
         if head_status == 200:
             return None
