@@ -135,7 +135,15 @@ footer .go:focus-visible { outline-color: var(--ink); }
 .lead, .card, .feature, .rows li { position: relative; border: 1px solid var(--edge); transition: border-color .15s; }
 /* The project link covers its whole card. Other links inside sit above it. */
 .more::after, .rows h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.card p a, .rows p a { position: relative; z-index: 1; }
+.card-links .more ~ .more::after, .copy-links .more ~ .more::after, .rows li .more::after { display: none; }
+.card-links, .copy-links { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: baseline; margin-top: 1rem; }
+.card .card-links { margin-top: auto; }
+.card-links .more, .copy-links .more { margin-top: 0; }
+.rows li .more.row-link { grid-column: 2 / -1; position: relative; z-index: 1; margin-top: .25rem; font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.rows li .more.row-link:hover { text-decoration: underline; }
+footer .footer-actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
+footer .footer-actions .go { padding-inline: 1rem; }
+.card p a, .rows p a, .card-links .more ~ .more, .copy-links .more ~ .more { position: relative; z-index: 1; }
 .lead:hover, .card:hover, .feature:hover, .rows li:hover { border-color: var(--edge-hover); }
 .card .text { border-top: 1px solid var(--edge); }
 .lead { padding: 0; }

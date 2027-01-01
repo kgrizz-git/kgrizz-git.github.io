@@ -12,12 +12,18 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
 SITE = "https://kgrizz-git.github.io/"
 REPO = re.compile(r"https://github\.com/(?!sponsors/)([^/#?]+/[^/#?]+)/?")
+
+
+def is_paypal(url):
+    host = urlparse(url).hostname
+    return host in ("paypal.com", "www.paypal.com")
 
 
 class Page(HTMLParser):
@@ -33,16 +39,22 @@ class Page(HTMLParser):
             self.links.add(attrs["content"])
 
 
-def fetch(url, headers=None):
+def fetch(url, headers=None, method="GET"):
     """Return (status, body), retrying problems that are likely temporary."""
-    request = urllib.request.Request(url, headers={"User-Agent": "site-link-check", **(headers or {})})
+    request = urllib.request.Request(
+        url, method=method, headers={"User-Agent": "site-link-check", **(headers or {})}
+    )
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
-                return response.status, response.read()
+                body = b"" if method == "HEAD" else response.read()
+                return response.status, body
         except urllib.error.HTTPError as error:
             result = error.code, b""
-            if error.code != 429 and error.code < 500:
+            retryable = {429}
+            if is_paypal(url):
+                retryable.add(403)
+            if error.code not in retryable and error.code < 500:
                 break
         except OSError as error:
             result = str(error), b""
@@ -68,7 +80,13 @@ def check(link, ids):
         name = json.loads(body)["full_name"]
         return None if name == repo[1] else f"{link}: repo is now called {name}"
     status, _ = fetch(link)
-    return None if status == 200 else f"{link}: returned {status}"
+    if status == 200:
+        return None
+    if status == 403 and is_paypal(link):
+        head_status, _ = fetch(link, method="HEAD")
+        if head_status == 200:
+            return None
+    return f"{link}: returned {status}"
 
 
 page = Page()
