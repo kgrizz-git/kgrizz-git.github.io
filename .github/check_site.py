@@ -42,7 +42,8 @@ def fetch(url, headers=None):
                 return response.status, response.read()
         except urllib.error.HTTPError as error:
             result = error.code, b""
-            if error.code != 429 and error.code < 500:
+            # PayPal and similar sites sometimes answer 403 to datacenter IPs before allowing a retry.
+            if error.code not in (403, 429) and error.code < 500:
                 break
         except OSError as error:
             result = str(error), b""
