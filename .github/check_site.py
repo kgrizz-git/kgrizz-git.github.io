@@ -33,13 +33,16 @@ class Page(HTMLParser):
             self.links.add(attrs["content"])
 
 
-def fetch(url, headers=None):
+def fetch(url, headers=None, method="GET"):
     """Return (status, body), retrying problems that are likely temporary."""
-    request = urllib.request.Request(url, headers={"User-Agent": "site-link-check", **(headers or {})})
+    request = urllib.request.Request(
+        url, method=method, headers={"User-Agent": "site-link-check", **(headers or {})}
+    )
     for attempt in range(3):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
-                return response.status, response.read()
+                body = b"" if method == "HEAD" else response.read()
+                return response.status, body
         except urllib.error.HTTPError as error:
             result = error.code, b""
             # PayPal and similar sites sometimes answer 403 to datacenter IPs before allowing a retry.
@@ -69,7 +72,14 @@ def check(link, ids):
         name = json.loads(body)["full_name"]
         return None if name == repo[1] else f"{link}: repo is now called {name}"
     status, _ = fetch(link)
-    return None if status == 200 else f"{link}: returned {status}"
+    if status == 200:
+        return None
+    # PayPal donate URLs often allow HEAD when they block automated GET with 403.
+    if status == 403:
+        head_status, _ = fetch(link, method="HEAD")
+        if head_status == 200:
+            return None
+    return f"{link}: returned {status}"
 
 
 page = Page()
