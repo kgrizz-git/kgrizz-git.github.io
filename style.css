@@ -142,6 +142,7 @@ footer .go:focus-visible { outline-color: var(--ink); }
 .rows li .more.row-link { grid-column: 2 / -1; position: relative; z-index: 1; margin-top: .25rem; font-weight: 600; font-size: .9375rem; text-decoration: none; }
 .rows li .more.row-link:hover { text-decoration: underline; }
 footer .footer-actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; }
+footer .footer-actions .go { padding-inline: 1rem; }
 .card p a, .rows p a, .card-links .more ~ .more, .copy-links .more ~ .more { position: relative; z-index: 1; }
 .lead:hover, .card:hover, .feature:hover, .rows li:hover { border-color: var(--edge-hover); }
 .card .text { border-top: 1px solid var(--edge); }
